@@ -1,4 +1,5 @@
-import { toggleTaskbarWindow } from "./windows.js";
+import { showDesktopButton } from "../core/dom.js";
+import { toggleShowDesktop, toggleTaskbarWindow } from "./windows.js";
 
 export function initTaskbarApps() {
   const taskbarApps = document.querySelectorAll(".taskbar-app");
@@ -8,4 +9,10 @@ export function initTaskbarApps() {
       toggleTaskbarWindow(button.dataset.file, button.dataset.title);
     });
   });
+
+  if (showDesktopButton) {
+    showDesktopButton.addEventListener("click", () => {
+      toggleShowDesktop();
+    });
+  }
 }

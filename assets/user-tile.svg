@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Windows 7 user avatar">
+  <defs>
+    <radialGradient id="tileBg" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#b7ebff"/>
+      <stop offset="45%" stop-color="#3da4f0"/>
+      <stop offset="100%" stop-color="#0f4c91"/>
+    </radialGradient>
+    <linearGradient id="glassSweep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="53%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="headGrad" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#d6efff"/>
+      <stop offset="100%" stop-color="#7ebae8"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#f7fcff"/>
+      <stop offset="55%" stop-color="#c3e6ff"/>
+      <stop offset="100%" stop-color="#69abd9"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#08284d" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="128" height="128" rx="8" fill="url(#tileBg)"/>
+
+  <g filter="url(#softShadow)">
+    <circle cx="64" cy="46" r="22" fill="url(#headGrad)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.5"/>
+    <path
+      d="M25 114c2-24 18-38 39-38s37 14 39 38c0 3-2 5-5 5H30c-3 0-5-2-5-5z"
+      fill="url(#bodyGrad)"
+      stroke="#ffffff"
+      stroke-opacity="0.82"
+      stroke-width="1.5"
+    />
+  </g>
+
+  <path d="M0 0h128v58c-36 14-84 18-128 8V0z" fill="url(#glassSweep)"/>
+  <rect x="1" y="1" width="126" height="126" rx="7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+</svg>

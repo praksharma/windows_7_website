@@ -1,12 +1,91 @@
 .icon {
-  width: 70px;
-  margin-bottom: 20px;
-  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 92px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.25;
   text-align: center;
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.9),
+    0 0 2px rgba(0, 0, 0, 0.7);
   cursor: pointer;
+  user-select: none;
+  transition:
+    background 100ms ease,
+    border-color 100ms ease,
+    box-shadow 100ms ease;
+}
+
+.icon:hover {
+  border-color: rgba(185, 224, 255, 0.65);
+  background: linear-gradient(
+    to bottom,
+    rgba(220, 240, 255, 0.34) 0%,
+    rgba(130, 194, 255, 0.24) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.icon.is-selected {
+  border-color: rgba(155, 212, 255, 0.85);
+  background: linear-gradient(
+    to bottom,
+    rgba(195, 232, 255, 0.5) 0%,
+    rgba(96, 174, 248, 0.38) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 5px rgba(0, 0, 0, 0.28);
+}
+
+.icon:focus-visible {
+  outline: 1px dotted rgba(255, 255, 255, 0.95);
+  outline-offset: -2px;
 }
 
 .icon img {
   width: 48px;
   height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.icon span {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.desktop--small .icon {
+  width: 74px;
+  font-size: 11px;
+}
+
+.desktop--small .icon img {
+  width: 34px;
+  height: 34px;
+}
+
+.desktop--large .icon {
+  width: 102px;
+  font-size: 13px;
+}
+
+.desktop--large .icon img {
+  width: 64px;
+  height: 64px;
+}
+
+.desktop.is-refreshing .icon {
+  opacity: 0.25;
 }

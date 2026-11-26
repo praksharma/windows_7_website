@@ -20,24 +20,45 @@
 
 #startmenu {
   position: absolute;
-  bottom: 64px;
+  bottom: 48px;
   left: 0;
+  z-index: 999998;
   display: flex;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px 6px 0 0;
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  align-items: stretch;
+  padding: 8px;
+  border: 1px solid rgba(15, 36, 62, 0.72);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(162, 212, 255, 0.16) 45%,
+      rgba(24, 62, 108, 0.28) 100%
+    ),
+    var(--glass-color);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 1px 0 0 rgba(255, 255, 255, 0.4),
+    inset -1px 0 0 rgba(255, 255, 255, 0.3),
+    0 6px 24px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 #applications {
-  width: 250px;
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  min-height: 286px;
   margin: 0;
-  padding: 0;
+  padding: 4px 0 0;
   list-style: none;
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(25, 55, 92, 0.45);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 #ffffff;
+  overflow: hidden;
 }
 
 #applications li {
@@ -45,66 +66,120 @@
 }
 
 #applications li a {
-  display: block;
-  padding: 6px;
-  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 5px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #1d242e;
+  font-size: 13px;
   text-decoration: none;
 }
 
+#applications li a:hover {
+  border-color: #7da2ce;
+  background: linear-gradient(
+    to bottom,
+    #f2f7fd 0%,
+    #dcebfd 48%,
+    #c6e0fc 52%,
+    #d8ebfe 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
 #applications li a img {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-  vertical-align: middle;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.start-search-empty {
+  padding: 12px 14px;
+  color: #607286;
+  font-size: 12.5px;
+  font-style: italic;
 }
 
 .search {
-  padding: 5px;
-  background: #e4f4fc;
+  margin-top: auto;
+  padding: 8px;
+  border-top: 1px solid #cddcea;
+  background: linear-gradient(to bottom, #f0f6fc 0%, #e1eef9 100%);
 }
 
 .search input {
-  width: 90%;
-  padding: 5px;
-  border: 1px solid #aaa;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #96b0c9;
+  border-radius: 2px;
   font-size: 12px;
+  background: #ffffff;
 }
 
 #sysdir {
   width: 150px;
   margin: 0;
-  padding: 0 0 0 10px;
+  padding: 6px 2px 4px 10px;
   list-style: none;
 }
 
 #sysdir li {
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 #sysdir li a {
   display: block;
-  padding: 5px;
-  color: white;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 13px;
   text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
 #sysdir li a:hover {
-  border-radius: 3px;
+  border-color: rgba(255, 255, 255, 0.45);
   background: linear-gradient(
-    to right,
-    rgba(81, 115, 132, 0.55),
-    rgba(121, 163, 184, 0.55) 50%,
-    rgba(81, 115, 132, 0.55)
+    to bottom,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(130, 185, 232, 0.25) 50%,
+    rgba(50, 102, 155, 0.35) 100%
   );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 #sysdir .user {
-  margin-bottom: 10px;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  margin: -22px 0 12px;
+}
+
+.start-user-frame {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(180, 222, 255, 0.28) 50%,
+    rgba(30, 72, 120, 0.38) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
 #sysdir .user img {
-  width: 48px;
-  height: 48px;
-  border-radius: 4px;
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 3px;
+  object-fit: cover;
 }

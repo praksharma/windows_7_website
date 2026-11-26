@@ -1,4 +1,10 @@
 import { desktopArea, desktopContextMenu, startMenu } from "../core/dom.js";
+import {
+  refreshDesktopIcons,
+  setDesktopIconSize,
+  sortDesktopIcons,
+} from "./desktop-icons.js";
+import { openMarkdownWindow } from "./windows.js";
 
 export function initDesktopContextMenu() {
   if (!desktopContextMenu) {
@@ -30,9 +36,51 @@ export function initDesktopContextMenu() {
   });
 
   desktopContextMenu.addEventListener("click", (event) => {
+    const actionTarget = event.target.closest("[data-context-action]");
+
+    if (!actionTarget) {
+      event.preventDefault();
+      return;
+    }
+
     event.preventDefault();
+    handleContextAction(actionTarget.dataset.contextAction);
     hideContextMenu();
   });
+}
+
+function handleContextAction(action) {
+  switch (action) {
+    case "view-large":
+      setDesktopIconSize("large");
+      break;
+    case "view-medium":
+      setDesktopIconSize("medium");
+      break;
+    case "view-small":
+      setDesktopIconSize("small");
+      break;
+    case "sort-name":
+      sortDesktopIcons("name");
+      break;
+    case "sort-default":
+      sortDesktopIcons("default");
+      break;
+    case "refresh":
+      refreshDesktopIcons();
+      break;
+    case "resolution":
+      openMarkdownWindow("app:system", "System");
+      break;
+    case "personalize":
+      openMarkdownWindow("app:personalize", "Personalization");
+      break;
+    case "winver":
+      openMarkdownWindow("app:winver", "About Windows");
+      break;
+    default:
+      break;
+  }
 }
 
 function shouldOpenContextMenu(target) {
@@ -48,7 +96,7 @@ function shouldOpenContextMenu(target) {
     return false;
   }
 
-  return target === document.body || desktopArea.contains(target);
+  return target === document.body || (desktopArea && desktopArea.contains(target));
 }
 
 function openContextMenu(clientX, clientY) {

@@ -8,7 +8,7 @@
   gap: 8px;
   width: 100%;
   height: 48px;
-  padding: 0 10px 0 0;
+  padding: 0;
   background:
     linear-gradient(
       to top,
@@ -39,16 +39,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
+  min-width: 52px;
+  min-height: 0;
+  width: 52px;
   height: 38px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px;
+  border-radius: 5px;
   background:
     linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.38) 0%,
-      rgba(255, 255, 255, 0.16) 48%,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.14) 48%,
       rgba(38, 77, 125, 0.12) 100%
     ),
     rgba(35, 74, 122, 0.2);
@@ -58,6 +60,7 @@
     0 1px 3px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  outline: none;
   cursor: pointer;
   transition:
     transform 120ms ease,
@@ -66,23 +69,43 @@
     border-color 120ms ease;
 }
 
+.taskbar-app:focus {
+  outline: none;
+}
+
+.taskbar-app:focus-visible {
+  outline: 1px solid rgba(210, 238, 255, 0.9);
+  outline-offset: 1px;
+}
+
 .taskbar-app::before {
   content: "";
   position: absolute;
   top: 1px;
   left: 3px;
   right: 3px;
+  bottom: auto;
   height: 42%;
-  border-radius: 5px 5px 10px 10px;
+  border: 0;
+  border-radius: 4px 4px 8px 8px;
   background: linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.48),
-    rgba(255, 255, 255, 0.08)
+    rgba(255, 255, 255, 0.44),
+    rgba(255, 255, 255, 0.06)
   );
+  box-shadow: none;
+  opacity: 1;
+  animation: none;
   pointer-events: none;
 }
 
-.taskbar-app:hover {
+.taskbar-app::after {
+  content: none;
+  animation: none;
+}
+
+.taskbar-app:hover,
+.taskbar-app:not(:disabled):hover {
   border-color: rgba(255, 255, 255, 0.55);
   background:
     linear-gradient(
@@ -99,7 +122,8 @@
   transform: translateY(-1px);
 }
 
-.taskbar-app.is-open {
+.taskbar-app.is-open,
+.taskbar-app.is-open:focus {
   border-color: rgba(255, 255, 255, 0.42);
   background:
     linear-gradient(
@@ -117,16 +141,22 @@
 .taskbar-app.is-open::after {
   content: "";
   position: absolute;
+  top: auto;
   left: 9px;
   right: 9px;
   bottom: 2px;
+  width: auto;
   height: 3px;
+  border: 0;
   border-radius: 999px;
   background: linear-gradient(to right, #8fd9ff, #dff7ff, #8fd9ff);
   box-shadow: 0 0 8px rgba(126, 208, 255, 0.6);
+  opacity: 1;
+  animation: none;
 }
 
-.taskbar-app.is-active {
+.taskbar-app.is-active,
+.taskbar-app.is-active:focus {
   border-color: rgba(255, 255, 255, 0.62);
   background:
     linear-gradient(
@@ -144,11 +174,15 @@
 }
 
 .taskbar-app.is-active::after {
+  content: "";
   background: linear-gradient(to right, #79d4ff, #ffffff, #79d4ff);
   box-shadow: 0 0 10px rgba(121, 212, 255, 0.78);
+  opacity: 1;
+  animation: none;
 }
 
-.taskbar-app:active {
+.taskbar-app:active,
+.taskbar-app:not(:disabled):active {
   transform: translateY(0);
   background:
     linear-gradient(
@@ -165,9 +199,10 @@
 .taskbar-app img {
   position: relative;
   z-index: 1;
-  width: 22px;
-  height: 22px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
 .taskbar-notify {
@@ -191,22 +226,63 @@
 .taskbar-tray {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   height: 100%;
-  padding: 0 5px 0 6px;
+  padding: 0 6px;
 }
 
-.tray-item {
+button.tray-item,
+button.tray-item:not(:disabled) {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex: 0 0 auto;
-  width: 26px;
-  height: 16px;
-  border-radius: 2px;
-  pointer-events: none;
+  min-width: 22px;
+  min-height: 0;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 3px;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer;
+  transition: background 110ms ease;
+}
+
+button.tray-item::before,
+button.tray-item::after,
+button.clock::before,
+button.clock::after {
+  content: none !important;
+  display: none !important;
+}
+
+button.tray-item:focus,
+button.tray-item:focus:not(:focus-visible) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+button.tray-item:hover,
+button.tray-item:not(:disabled):hover,
+button.tray-item:active,
+button.tray-item:not(:disabled):active,
+button.tray-item.is-active {
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+}
+
+button.tray-item:focus-visible,
+button.clock:focus-visible {
+  outline: 1px solid rgba(210, 238, 255, 0.9) !important;
+  outline-offset: -2px;
 }
 
 .tray-glyph,
@@ -224,71 +300,196 @@
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
 }
 
+button.tray-item--chevron,
+button.tray-item--chevron:not(:disabled) {
+  min-width: 18px;
+  width: 18px;
+}
+
 .tray-item--chevron .tray-glyph {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
 }
 
 .battery-icon {
   display: inline-block;
-  background: url("../../assets/battery_sprite.bmp") no-repeat -128px 0;
+  background: url("../../assets/tray-battery-sprite.png") no-repeat -672px 0;
   background-size: 688px 16px;
 }
 
-.clock {
+button.clock,
+button.clock:not(:disabled) {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 66px;
-  padding: 0 6px 0 8px;
+  min-width: 68px;
+  min-height: 0;
+  height: 100%;
+  padding: 0 8px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
   color: white;
   font-size: 0.78rem;
   line-height: 1.2;
   text-align: center;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none !important;
+  cursor: pointer;
+  transition: background 110ms ease;
+}
+
+button.clock:focus,
+button.clock:focus:not(:focus-visible) {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+button.clock:hover,
+button.clock:not(:disabled):hover,
+button.clock:active,
+button.clock:not(:disabled):active,
+button.clock.is-active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: none !important;
 }
 
 .clock-time {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .clock-date {
   opacity: 0.95;
 }
 
+button.show-desktop-btn,
+button.show-desktop-btn:not(:disabled) {
+  width: 14px;
+  height: 100%;
+  min-width: 14px;
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  border-left: 1px solid rgba(15, 34, 56, 0.45) !important;
+  border-radius: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(30, 74, 122, 0.18) 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  outline: none !important;
+  cursor: pointer;
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+
+.show-desktop-btn::before,
+.show-desktop-btn::after {
+  content: none !important;
+  display: none !important;
+}
+
+.show-desktop-btn:focus {
+  outline: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(30, 74, 122, 0.18) 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.show-desktop-btn:focus-visible {
+  outline: 1px solid rgba(210, 238, 255, 0.9);
+  outline-offset: -2px;
+}
+
+.show-desktop-btn:hover,
+.show-desktop-btn:not(:disabled):hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(195, 232, 255, 0.28) 50%,
+    rgba(95, 165, 235, 0.32) 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 8px rgba(155, 218, 255, 0.45);
+}
+
+.show-desktop-btn:active,
+.show-desktop-btn:not(:disabled):active {
+  background: linear-gradient(
+    to bottom,
+    rgba(140, 195, 245, 0.38) 0%,
+    rgba(45, 95, 150, 0.45) 100%
+  );
+}
+
 @media (max-width: 640px) {
   .taskbar {
-    gap: 6px;
-    padding-right: 6px;
+    gap: 4px;
+    padding-right: 0;
   }
 
   .taskbar-apps {
+    flex: 1 1 auto;
+    min-width: 0;
     gap: 4px;
-    margin-left: 68px;
+    margin-left: 62px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .taskbar-apps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .taskbar-spacer {
+    display: none;
   }
 
   .taskbar-app {
-    width: 40px;
+    flex: 0 0 auto;
+    min-width: 38px;
+    width: 38px;
     height: 34px;
   }
 
   .taskbar-app img {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .taskbar-notify {
+    flex: 0 0 auto;
+    margin-left: 0;
   }
 
   .taskbar-tray {
-    padding-left: 4px;
-  }
-
-  .taskbar-tray {
-    gap: 2px;
+    gap: 1px;
+    padding: 0 3px;
   }
 
   .clock {
-    min-width: 58px;
-    padding-right: 4px;
+    min-width: 54px;
+    padding: 0 5px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .taskbar-tray {
+    display: none;
   }
 }
